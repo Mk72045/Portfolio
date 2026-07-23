@@ -57,10 +57,10 @@ export default function Contact() {
             {/* TODO: Replace with your real contact links */}
             <li>
               <a
-                href="mailto:manoj5339@gmail.com"
+                href="mailto:manoj53739@gmail.com"
                 className="hover:text-accent"
               >
-                manoj5339@gmail.com
+                manoj53739@gmail.com
               </a>
             </li>
             <li>

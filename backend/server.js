@@ -6,7 +6,6 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 
-
 import projectRoutes from "./routes/projects.js";
 import contactRoutes from "./routes/contact.js";
 
@@ -14,10 +13,9 @@ dotenv.config();
 const MONGO_URI = process.env.MONGO_URI;
 const PORT = process.env.PORT || 5000;
 
-// console.log(process.env.MONGO_URI); 
- 
-const app = express();
+// console.log(process.env.MONGO_URI);
 
+const app = express();
 
 // --- Middleware ---
 app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(",") || "*" }));
@@ -36,13 +34,15 @@ mongoose
   .connect(MONGO_URI)
   .then(() => {
     console.log("MongoDB connected");
-    app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+    app.listen(PORT, () =>
+      console.log(`Server running on http://localhost:${PORT}`),
+    );
   })
   .catch((err) => {
     console.error("MongoDB connection failed:", err.message);
     process.exit(1);
   });
-    
+
 // const connection = async () => {
 //   app.listen(Port, () => {
 //     console.log("connected to port");
@@ -54,4 +54,3 @@ mongoose
 //     console.log("mongo connection failed");
 //   });
 // };
-

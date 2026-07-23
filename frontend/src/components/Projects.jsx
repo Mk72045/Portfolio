@@ -4,7 +4,8 @@ import { FiGithub, FiExternalLink } from "react-icons/fi";
 
 // TODO: Point this at your deployed backend URL once you host it
 // (e.g. https://your-backend.onrender.com/api/projects)
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api/projects";
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api/projects";
 
 export default function Projects() {
   const [projects, setProjects] = useState([]);
@@ -24,12 +25,12 @@ export default function Projects() {
   }, []);
 
   return (
-    <section id="projects" className="max-w-5xl mx-auto px-6 py-28">
+    <section id="projects" className="max-w-5xl px-6 mx-auto py-28">
       <motion.p
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="section-label mb-4"
+        className="mb-4 section-label"
       >
         04 — Projects
       </motion.p>
@@ -38,31 +39,31 @@ export default function Projects() {
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="font-display text-3xl font-semibold mb-12"
+        className="mb-12 text-3xl font-semibold font-display"
       >
         Things I've built
       </motion.h2>
 
       {status === "loading" && (
-        <p className="text-muted font-mono text-sm">Loading projects…</p>
+        <p className="font-mono text-sm text-muted">Loading projects…</p>
       )}
 
       {status === "error" && (
-        <p className="text-muted font-mono text-sm">
+        <p className="font-mono text-sm text-muted">
           Couldn't load projects right now. Make sure the backend server is
           running (see README) — or check back shortly.
         </p>
       )}
 
       {status === "ready" && projects.length === 0 && (
-        <p className="text-muted font-mono text-sm">
+        <p className="font-mono text-sm text-muted">
           No projects yet — run{" "}
           <code className="text-accent">npm run seed</code> in the backend
           folder, or add one via the API.
         </p>
       )}
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project, i) => (
           <motion.div
             key={project._id}
@@ -70,12 +71,12 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.08 }}
-            className="rounded-2xl bg-surface border border-white/5 p-6 flex flex-col hover:border-accent/40 transition-colors"
+            className="flex flex-col p-6 transition-colors border rounded-2xl bg-surface border-white/5 hover:border-accent/40"
           >
-            <h3 className="font-display text-xl font-semibold mb-2">
+            <h3 className="mb-2 text-xl font-semibold font-display">
               {project.title}
             </h3>
-            <p className="text-muted text-sm leading-relaxed mb-4 flex-1">
+            <p className="flex-1 mb-4 text-sm leading-relaxed text-muted">
               {project.description}
             </p>
 
