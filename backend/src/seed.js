@@ -15,8 +15,8 @@ const sampleProjects = [
     description:
       "A full-stack travel listing platform with secure authentication, CRUD operations, reviews, and role-based authorization. Image uploads via Cloudinary, server-side validation with Joi, built on an MVC architecture.",
     techStack: ["React", "Node.js", "Express", "MongoDB", "Cloudinary"],
-    githubUrl: "", // TODO: add your WanderLust GitHub repo link
-    liveUrl: "", // TODO: add your Vercel/Render live link
+    githubUrl: "https://github.com/Mk72045/Mern_WanderLust", // TODO: add your WanderLust GitHub repo link
+    liveUrl: "https://mern-wander-lust.vercel.app/", // TODO: add your Vercel/Render live link
     imageUrl: "",
     featured: true,
     order: 1,

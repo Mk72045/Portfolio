@@ -15,6 +15,7 @@ export default function Projects() {
     fetch(API_URL)
       .then((res) => {
         if (!res.ok) throw new Error("Request failed");
+
         return res.json();
       })
       .then((data) => {
